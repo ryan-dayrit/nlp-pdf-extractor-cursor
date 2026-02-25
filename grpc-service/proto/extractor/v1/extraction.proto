@@ -1,0 +1,35 @@
+syntax = "proto3";
+
+package extractor.v1;
+
+option go_package = "github.com/example/nlp-pdf-extractor/grpc-service/gen/extractor/v1;extractorv1";
+
+service ExtractionService {
+  rpc SubmitDocument(SubmitDocumentRequest) returns (SubmitDocumentResponse);
+  rpc GetDocumentResult(GetDocumentResultRequest) returns (GetDocumentResultResponse);
+}
+
+message SubmitDocumentRequest {
+  string file_name = 1;
+  bytes pdf_bytes = 2;
+  repeated string data_points = 3;
+}
+
+message SubmitDocumentResponse {
+  string document_id = 1;
+  string status = 2;
+}
+
+message GetDocumentResultRequest {
+  string document_id = 1;
+}
+
+message GetDocumentResultResponse {
+  string document_id = 1;
+  string status = 2;
+  map<string, string> extracted_data = 3;
+  repeated string data_points = 4;
+  string error = 5;
+  string requested_at = 6;
+  string completed_at = 7;
+}
