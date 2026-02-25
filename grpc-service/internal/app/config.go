@@ -19,7 +19,7 @@ func LoadConfig() Config {
 	return Config{
 		GRPCPort:            envOrDefault("GRPC_PORT", "50051"),
 		HTTPPort:            envOrDefault("HTTP_PORT", "8080"),
-		KafkaBrokers:        splitAndTrim(envOrDefault("KAFKA_BROKERS", "localhost:9092")),
+		KafkaBrokers:        splitAndTrim(envOrDefault("KAFKA_BROKERS", "localhost:19092")),
 		KafkaUploadTopic:    envOrDefault("KAFKA_UPLOAD_TOPIC", "documents.uploaded"),
 		KafkaResultTopic:    envOrDefault("KAFKA_RESULT_TOPIC", "extraction.completed"),
 		ResultConsumerGroup: envOrDefault("KAFKA_RESULT_CONSUMER_GROUP", "grpc-service-result-updater"),
