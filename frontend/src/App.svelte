@@ -144,7 +144,7 @@
         id="data-points"
         bind:value={dataPointsInput}
         placeholder="Invoice Number&#10;Total Amount&#10;Due Date"
-      />
+      ></textarea>
     </div>
 
     <button on:click={submitDocument} disabled={isSubmitting}>
