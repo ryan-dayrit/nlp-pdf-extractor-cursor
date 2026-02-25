@@ -1,4 +1,8 @@
 # NLP PDF Extractor MVP
+Automated extraction pipeline for data points from PDF using NLP using Cursor using Codex 5.3 High
+
+# dev time 
+11m 47s
 
 End-to-end MVP for automated PDF data point extraction with:
 
